@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+{{ rules }} | {{ site_title }}
+{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'core/css/rules.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% include "core/partials/navbar.html" %}
+
+    <section class="rules-section">
+        <h1 class="rules-title">{% trans "Game Rules" %}</h1>
+        <ul class="rules-list">
+            <li>{% trans "The main goal of the game is to correctly predict the result of each match (win/lose/draw) and the match score." %}</li>
+            <li>
+                {% trans "The game consists of six phases:" %}
+                <ol>
+                    <li>{% trans "Group stage" %}</li>
+                    <li>{% trans "Knockout phase: Round of 32" %}</li>
+                    <li>{% trans "Knockout phase: Round of 16" %}</li>
+                    <li>{% trans "Knockout phase: Quarter Finals" %}</li>
+                    <li>{% trans "Knockout phase: Semi-finals" %}</li>
+                    <li>{% trans "Third Place Match & Final" %}</li>
+                </ol>
+            </li>
+            <li>
+                {% trans "Each participant should submit their predictions before the start of each tournament phase." %}<br>
+                {% trans "If you send your predictions after the start of a tournament phase, it will be accepted, but for fewer points, as shown in the scoring system below." %}
+            </li>
+            <li>{% trans "Prediction submissions for matches that have already been played are <strong>NOT</strong> allowed." %}</li>
+        </ul>
+
+        <h2 class="rules-subtitle">{% trans "Scoring System" %}</h2>
+        <ol class="score-system-section">
+            <li class="score-system-subtitle">
+                {% trans "Group stage" %}:
+                <ol class="score-system-list">
+                    <li>{% trans "<strong>5 points:</strong> when you predict the winner (or draw) and the match score." %}</li>
+                    <li>{% trans "<strong>4 points:</strong> when you predict the winner (or draw) and the right goal difference." %}</li>
+                    <li>{% trans "<strong>3 points:</strong> when you predict the winner and the score of one team." %}</li>
+                    <li>{% trans "<strong>2 points:</strong> when you predict the winner (or draw), but not the exact match score of either team." %}</li>
+                    <li>{% trans "<strong>1 point:</strong> when your prediction is wrong, but you predict the score of one team." %}</li>
+                    <li>{% trans "<strong>0 points:</strong> when your prediction is wrong." %}</li>
+                    <li>{% trans "<strong>-1 point:</strong> when your submission is late; i.e. after a tournament phase has started; except when you earned only 1 or 0 points." %}</li>
+                </ol>
+            </li>
+            <li class="score-system-subtitle">
+                {% trans "Knockout stage, Third place match, and The Final" %}:
+                <ol class="score-system-list">
+                    <li>{% trans "<strong>5 points:</strong> when you predict the winner (or draw) and the match score in the first 90 minutes." %}</li>
+                    <li>{% trans "<strong>4 points:</strong> when you predict the winner (or draw) and the right goal difference in the first 90 minutes." %}</li>
+                    <li>{% trans "<strong>3 points:</strong> when you predict the winner and the score of one team in the first 90 minutes." %}</li>
+                    <li>{% trans "<strong>2 points:</strong> when you predict the winner (or draw), but not the exact match score of either team in the first 90 minutes." %}</li>
+                    <li>{% trans "<strong>1 point:</strong> when your prediction is wrong, but you predict the score of one team in the first 90 minutes." %}</li>
+                    <li>{% trans "<strong>Bonus points:</strong>" %}</li>
+                    <ul class="score-system-list-ul">
+                        <li>{% trans "<strong>+1:</strong> if you predicted that the match extended to extra time and/or penalties." %}</li>
+                        <li>{% trans "<strong>+4:</strong> if you predicted the right score in extra time." %}</li>
+                        <li>{% trans "<strong>+4:</strong> if you predicted the right score in the penalty shootout." %}</li>
+                        <li>{% trans "<strong>+3:</strong> if you predicted the right goal difference in extra time." %}</li>
+                        <li>{% trans "<strong>+3:</strong> if you predicted the right goal difference in the penalty shootout." %}</li>
+                        <li>{% trans "<strong>+2:</strong> if you predicted the winner and the score of one team in extra time." %}</li>
+                        <li>{% trans "<strong>+2:</strong> if you predicted the winner and the score of one team in the penalty shootout." %}</li>
+                        <li>{% trans "<strong>+1:</strong> if your extra time prediction is wrong, but you predict the extra time score of one team." %}</li>
+                        <li>{% trans "<strong>+1:</strong> if your penalty shootout prediction is wrong, but you predict the penalty shootout score of one team." %}</li>
+                    </ul>
+                    <li>{% trans "<strong>0 points:</strong> when your prediction is wrong." %}</li>
+                    <li>{% trans "<strong>-1 point:</strong> when your submission is late; i.e. after a tournament phase has started; except when you earned only 1 or 0 points." %}</li>
+                </ol>
+            </li>
+            <p class="score-note">
+                <strong class="note">{% trans "NOTE👀:" %}</strong>
+                {% trans "Remember that in order to obtain " %}<strong><em>{% trans "bonus points" %}</em></strong>{% trans ", the actual match must first extend to at least extra time." %}
+                {% trans "Keep in mind that not all matches in a knockout stage extend beyond the first 90 minutes. Be prudent and use good judgment when making your predictions for knockout stage matches, including the match for the third place and the final." %}
+            </p>
+            <p class="score-note">
+                <strong class="note">{% trans "NOTE:" %}</strong>
+                {% trans "To get the points for goal difference, the inverse <strong><em>DOES NOT</em></strong>" %}
+                {% trans " count. For example, if in an actual match ends with score <em>|TeamA 2 - 0 TeamB|</em>, and your prediction was <em>|TeamA 3 - 1 TeamB|</em>, then you got " %}
+                {% trans "the right goal difference, and you get the points. But if your prediction was <em>|TeamA 2 - 4 TeamB|</em>, then you don't get the points " %}
+                {% trans "for inverse goal difference." %}
+            </p>
+            <p class="score-note">
+                <strong class="note">{% trans "NOTE:" %}</strong>
+                {% trans "<strong><em>Normal points and Bonus points - right score and right goal difference</em></strong> " %}
+                {% trans "are <strong><em>mutually exclusive.</em></strong> Meaning, if you get points for the right score, " %}
+                {% trans "then you don't get points again for the right goal difference." %}
+            </p>
+        </ol>
+    </section>
+
+    <section class="rules-section">
+        <h2 class="rules-subtitle">{% trans "Participation price:" %}</h2>
+        <ul class="rules-list">
+            <li>{% trans "Men: $50" %}</li>
+            <li>{% trans "Women: $30" %}</li>
+        </ul>
+
+        <h2 class="rules-subtitle">{% trans "Prizes:" %}</h2>
+        <ul class="rules-list">
+            <li>{% trans "First place: 70% of the prize pool plus trophy" %} 🏆</li>
+            <li>{% trans "Second place: 30% of the prize pool minus $30" %}</li>
+            <li>{% trans "Third place: $30" %}</li>
+        </ul>
+    </section>
+
+    <section class="rules-section">
+        <h2 class="rules-subtitle">{% trans "Participant registration:" %}</h2>
+        <ul class="rules-list">
+            <li>{% trans "To register to play, go to " %}<a href="{% url 'register' %}">{{ register }}</a>.</li>
+            <li>{% trans "In the registration form, enter your first name, your last name, and create a password." %}</li>
+            <li>{% trans "Once registration is successful, your login username is firstname.lastname. e.g. John Doe → john.doe" %}</li>
+        </ul>
+        <p class="score-note">
+            <strong class="note">{% trans "NOTE:" %}</strong>
+            {% trans "Participation is <strong><em>by invitation only</em></strong>. If you wish to participate please contact the administrator." %}
+        </p>
+    </section>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+{{ login }} | {{ site_title }}
+{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'core/css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% include "core/partials/navbar.html" %}
+
+    <form class="form-login" method="POST">
+        {% csrf_token %}
+
+        <h1>{{ login }}</h1>
+
+        {% if form.non_field_errors %}
+            <div class="error">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div>
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="error">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit">{{ login }}</button>
+    </form>
+
+    <section class="admin-pw-msg">
+        {% trans "If you forgot your password please contact the Admin" %}
+    </section>
+{% endblock %}

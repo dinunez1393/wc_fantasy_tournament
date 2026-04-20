@@ -1,0 +1,33 @@
+{% load i18n %}
+{% load static %}
+
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="{% url 'home' %}">{% trans "Home" %}</a>
+        <a href="{% url 'rules' %}">{% trans "Rules" %}</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'predictions' %}">{% trans "Play" %}</a>
+            <a href="#">{% trans "See Results" %}</a>
+        {% endif %}
+    </div>
+
+    <div class="nav-right">
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="logout" type="submit">{% trans "Log out" %}</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">{% trans "Log in" %}</a>
+            <a href="{% url 'register' %}">{% trans "Register" %}</a>
+        {% endif %}
+
+        <!-- LANGUAGE SWITCHER -->
+        {% include "language_switcher.html" %}
+
+        <!-- ACCOUNT ICON -->
+        <a href="{% url 'account' %}" title="{% trans 'Change Password' %}" class="account-link">
+            <img src="{% static 'core/images/account-icon.png' %}" alt="Account">
+        </a>
+    </div>
+</nav>

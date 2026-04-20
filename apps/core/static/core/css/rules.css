@@ -1,0 +1,201 @@
+/* Page wrapper sections */
+.rules-section {
+    max-width: 950px;
+    margin: 35px auto 60px auto;
+    padding: 28px 32px;
+    background: rgba(173, 216, 230, 0.75);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    font-family: "Segoe UI", Arial, sans-serif;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+}
+
+/* Main title */
+.rules-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 24px;
+    color: royalblue;
+    font-weight: 700;
+}
+
+/* Section subtitles */
+.rules-subtitle {
+    text-align: center;
+    font-size: 1.45rem;
+    margin: 28px 0 18px 0;
+    color: royalblue;
+    font-weight: 700;
+}
+
+/* Main rules list */
+.rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rules-list > li {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border-left: 4px solid royalblue;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    color: royalblue;
+    font-weight: 600;
+    line-height: 1.5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.rules-list > li:last-child {
+    margin-bottom: 0;
+}
+
+/* Nested ordered lists inside rules */
+.rules-list ol {
+    margin-top: 12px;
+    margin-bottom: 0;
+    padding-left: 24px;
+    color: #1e40af;
+    font-weight: 600;
+}
+
+.rules-list ol li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+/* Scoring system block */
+.score-system-section {
+    margin: 0;
+    padding-left: 0;
+    list-style-type: upper-roman; /* Roman numerals */
+    list-style-position: inside;
+}
+
+/* Each major scoring section as a card */
+.score-system-subtitle {
+    margin-bottom: 18px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    color: royalblue;
+    font-size: 1.15rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.score-system-subtitle:last-child {
+    margin-bottom: 0;
+}
+
+/* Inner numbered lists: regular numbers */
+.score-system-list {
+    margin-top: 14px;
+    padding-left: 28px;
+    list-style-type: decimal;
+    list-style-position: outside;
+}
+
+.score-system-list-ul {
+    margin-top: 14px;
+    padding-left: 28px;
+    list-style: none;
+}
+
+.score-system-list li,
+.score-system-list-ul li {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: #1e40af;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.score-system-list li:last-child {
+    margin-bottom: 0;
+}
+
+.score-system-list-ul li:last-child {
+    margin-bottom: 10px;
+}
+
+/* Strong text inside score lines */
+.score-system-list strong,
+.score-system-list-ul strong,
+.rules-list strong {
+    color: #163d8f;
+    font-weight: 700;
+}
+
+/* Note styling */
+.note {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 800;
+    color: #163d8f;
+}
+
+/* Knockout note text */
+.score-system-subtitle > p,
+.score-system-subtitle > span,
+.score-system-subtitle {
+    line-height: 1.5;
+}
+
+/* Optional: improve plain text after NOTE */
+.score-system-subtitle em {
+    color: #163d8f;
+}
+
+/* Links if any appear later */
+.rules-section a {
+    color: #1e40af;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.rules-section a:hover {
+    color: #3f6ea8;
+}
+
+.score-note {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.18);
+    border-left: 4px solid royalblue;
+    border-radius: 8px;
+    color: #1e40af;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .rules-section {
+        margin: 24px 12px 40px 12px;
+        padding: 22px 18px;
+    }
+
+    .rules-title {
+        font-size: 1.65rem;
+    }
+
+    .rules-subtitle {
+        font-size: 1.25rem;
+    }
+
+    .score-system-subtitle {
+        font-size: 1.05rem;
+        padding: 16px 14px;
+    }
+
+    .rules-list > li,
+    .score-system-list li,
+    .score-system-list-ul li {
+        font-size: 0.95rem;
+    }
+}

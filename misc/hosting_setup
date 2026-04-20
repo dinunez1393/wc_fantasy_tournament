@@ -1,0 +1,132 @@
+Using GCP
+
+Cloud SQL
+1. Make sure 'Public IP' is marked in Connections setting. No other setting is needed from here
+
+2. Setup created user to POSTGRES SQL DB in GCP Shell
+GRANT dinunz1247 TO postgres;  // Admin grants access to user first
+ALTER DATABASE wc_fantasy_db OWNER TO dinunz1247;  // Make the user the owner of the new DB
+REVOKE dinunz1247 FROM postgres;  // Finally remove Admin access to new user
+
+
+E2 Compute engine
+1. Security: leave it in 'Allow default access'
+2. Networking: Allow HTTPS traffic only
+
+
+Cloud SQL Auth Proxy
+1. Install package:
+wget https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v2.11.0/cloud-sql-proxy.linux.amd64
+mv cloud-sql-proxy.linux.amd64 cloud-sql-proxy
+chmod +x cloud-sql-proxy
+
+2. Run the proxy:
+./cloud-sql-proxy --port 5432 YOUR_PROJECT:REGION:INSTANCE
+
+  YOUR_PROJECT:REGION:INSTANCE -- find this in cloud SQL instance under 'Instance connection name'
+
+3. Create systemd service so db instance stays running
+sudo nano /etc/systemd/system/cloud-sql-proxy.service
+
+In file:
+[Unit]
+Description=Cloud SQL Auth Proxy
+After=network.target
+
+[Service]
+ExecStart=/home/ubuntu_username/cloud-sql-proxy \
+  --port 5432 \
+  YOUR_PROJECT:REGION:INSTANCE
+Restart=always
+User=ubuntu_username
+
+[Install]
+WantedBy=multi-user.target
+
+Reload systemd:
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+
+Start it:
+sudo systemctl start cloud-sql-proxy
+
+Enable on boot:
+sudo systemctl enable cloud-sql-proxy
+
+Check status:
+sudo systemctl status cloud-sql-proxy
+
+
+Docker
+1. Install docker:
+sudo apt update
+sudo apt install -y docker.io
+
+2. Start and enable:
+sudo systemctl start docker
+sudo systemctl enable docker
+
+3. Run without sudo
+sudo usermod -aG docker $USER
+newgrp docker
+
+4. Test
+docker --version
+docker run hello-world
+
+
+Cloudfare and GCP e2 instance - Strict end-to-end HTTPS communication
+1. Go to your domain in Cloudfare
+2. On left panel go to SSL/TLS -> Origin Server
+3. Create certificate RSA 15 years. Save PEM and KEY in local files only
+4. Put cert on VM
+mkdir -p ~/ssl
+nano ~/ssl/cert.pem
+nano ~/ssl/key.pem
+
+5. Install Nginx
+sudo apt update
+sudo apt install -y nginx
+nginx -v  (Checks version to make sure it is installed corectly)
+
+6. Configure Nginx HTTPS
+sudo nano /etc/nginx/sites-available/default
+Replace the entire server {} block
+server {
+    listen 443 ssl;
+    server_name yourdomain.com www.yourdomain.com;
+
+    ssl_certificate /home/ubuntu_username/ssl/cert.pem;
+    ssl_certificate_key /home/ubuntu_username/ssl/key.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+    }
+}
+
+7. Restart Nginx
+sudo systemctl restart nginx
+
+8. Cloudflare settings
+In your domain page. In the left panel go to 'SSL/TLS' -> Overview
+Click 'Configure'
+Select 'Full (strict)'
+
+9. Set up DNS in Cloudfare
+In your domain page. In the left panel go to 'DNS' -> Records
+Click 'Add record' button
+Then Fill:
+Typa: A
+Name: @ (for root domain)
+IPv4 address: your VM public IP (Make sure it is static, not ephemeral)
+Proxy status: ON (very important)
+
+10. Simple check to ensure Cloudfare and GCP communication is working:
+sudo nginx -t
+Should get something like this:
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+curl -Ik https://fx3-tournament.com
+Should get a 502 response if app is not deployed yet
+sudo systemctl status nginx
+Should get 'active (running)'

@@ -1,0 +1,455 @@
+/* General font */
+.form-predictions {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px 30px;
+    background: rgba(173, 216, 230, 0.8);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+}
+
+/* Top stage links */
+.tournament-phase {
+    display: block;
+    max-width: 200px;
+    margin: 10px auto;
+    padding: 10px;
+    text-align: center;
+    background: rgba(173, 216, 230, 0.6);
+    border-radius: 12px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 600;
+}
+
+/* Hover */
+.tournament-phase:hover {
+    background: rgba(173, 216, 230, 0.85);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Click */
+.tournament-phase:active {
+    transform: scale(0.97);
+    background: rgba(173, 216, 230, 1);
+    box-shadow: none;
+}
+
+/* Save button */
+.save {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Edit button */
+.edit {
+    background: #b59b2a;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* Hover + active states */
+.save:hover,
+.edit:hover {
+    background: #3f6ea8;
+}
+
+.save:active,
+.edit:active {
+    background: #e6953b;
+}
+
+/* Dropdown section */
+.tournament-phase-section {
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Summary (header) */
+.tournament-phase-section-title {
+    cursor: pointer;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+
+/* Remove default ugly arrow */
+.tournament-phase-section summary {
+    list-style: none;
+}
+
+.tournament-phase-section summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom arrow */
+.tournament-phase-section summary::after {
+    content: "▸";
+    float: right;
+    transition: transform 0.2s ease;
+}
+
+.tournament-phase-section[open] summary::after {
+    transform: rotate(90deg);
+}
+
+/* Match row */
+.match-block {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    transition: background 0.2s ease, transform 0.1s ease;
+    border-radius: 10px;
+}
+
+/* Subtle row hover */
+.match-block:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Editable rows */
+.match-block:has(.edit) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Last row remove border */
+.match-block:last-child {
+    border-bottom: none;
+}
+
+/* Match line layout */
+.match-block p.match-block {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Teams */
+.match-link {
+    font-weight: 600;
+    text-decoration: none;
+    color: #222;
+}
+
+/* Flags */
+.country-flag {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    margin: 0 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Score sections */
+.actual-scores,
+.user-predictions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Score blocks */
+.score-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 8px;
+}
+
+/* Score number */
+.score {
+    font-size: 1rem;
+}
+
+/* Label under score */
+.score-label {
+    font-size: 0.65rem;
+    opacity: 0.7;
+}
+
+/* Points earned */
+.points-earned {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Score input wrapper */
+.score-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 10px;
+    padding: 6px 8px;
+}
+
+/* Inputs */
+.score-input input {
+    width: 45px;
+    padding: 4px;
+    text-align: center;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Input focus */
+.score-input input:focus {
+    outline: none;
+    border: 1px solid #3f6ea8;
+    box-shadow: 0 0 4px rgba(63, 110, 168, 0.5);
+}
+
+/* Date text */
+.date-info {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin: 5px 0;
+}
+
+/* HOW TO PLAY SECTION */
+.how-to-info {
+    max-width: 900px;
+    margin: 30px auto 60px auto;
+    padding: 25px 30px;
+    background: rgba(173, 216, 230, 0.75);  /* slightly less than form */
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Title */
+.how-to-info-title {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+    color: royalblue;
+    font-weight: 700;
+}
+
+/* Remove default bullets */
+.how-to-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Each item */
+.how-to-info-list li {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-left: 4px solid royalblue;   /* 🔥 accent line */
+    background: rgba(255, 255, 255, 0.2); /* subtle contrast */
+    border-radius: 8px;
+    color: royalblue;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Last item spacing fix */
+.how-to-info-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Link inside text */
+.how-to-info-list a {
+    color: #1e40af;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Hover effect */
+.how-to-info-list a:hover {
+    color: #3f6ea8;
+}
+
+/* -------------- DYNAMIC SECTIONS -------------- */
+/* REMINDER SECTION */
+.reminder-for-empty {
+    max-width: 500px;
+    margin: 30px auto 20px auto;
+    padding: 20px 26px;
+    background: rgba(181, 155, 42, 0.8);   /* dark mustard yellow */
+    border: 2px solid #d97706;             /* medium orange */
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e3a8a;                        /* navy blue */
+}
+
+/* Reminder title */
+.reminder-for-empty h2 {
+    margin: 0 0 10px 0;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #1e3a8a;
+}
+
+/* Reminder description */
+.reminder-for-empty p {
+    margin: 0 0 12px 0;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1e3a8a;
+}
+
+/* Reminder list wrapper */
+.reminder-for-empty ul {
+    margin: 0 0 8px 0;
+    padding-left: 24px;
+}
+
+/* Reminder list items */
+.reminder-for-empty li {
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+}
+
+/* Error highlight */
+.invalid-input {
+    border: 1px solid red;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.form-errors {
+    background: rgba(255, 0, 0, 0.15);   /* light red, mostly opaque */
+    border: 2px solid #8b0000;           /* dark red border */
+    border-radius: 10px;
+    padding: 12px 16px;                 /* space inside */
+    margin: 15px 0;                    /* space outside */
+}
+
+.form-errors ul {
+    margin: 0;
+    padding-left: 20px;                /* keep bullets aligned nicely */
+}
+
+.form-errors li {
+    color: #8b0000;                    /* dark red text */
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-errors li:last-child {
+    margin-bottom: 0;
+}
+
+.form-success {
+    background: rgba(76, 175, 80, 0.75); /* green, mostly opaque */
+    border: 2px solid #2e7d32;
+    color: #1b5e20;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 15px 0;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .form-predictions {
+        margin: 30px 20px;
+        padding: 22px 20px;
+    }
+
+    .match-block p.match-block {
+        gap: 10px;
+    }
+
+    .tournament-phase {
+        max-width: 180px;
+        font-size: 0.95rem;
+    }
+}
+
+/* PHONES */
+@media (max-width: 480px) {
+    .form-predictions {
+        margin: 25px 12px;
+        padding: 18px 14px;
+    }
+
+    .match-block p.match-block {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .actual-scores,
+    .user-predictions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .score-input {
+        margin: 0;
+        padding: 4px 6px;
+    }
+
+    .score-input input {
+        width: 38px;
+        font-size: 0.9rem;
+    }
+
+    .tournament-phase {
+        max-width: 100%;
+        width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .save {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .edit {
+        align-self: flex-start;
+    }
+
+    .how-to-info {
+        margin: 25px 12px 40px;
+        padding: 20px 16px;
+    }
+
+    .reminder-for-empty {
+        margin: 20px 12px;
+        padding: 16px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 390px) {
+    .score-input input {
+        width: 34px;
+        font-size: 0.85rem;
+    }
+
+    .score {
+        font-size: 0.9rem;
+    }
+
+    .score-label {
+        font-size: 0.6rem;
+    }
+
+    .points-earned {
+        font-size: 1rem;
+    }
+}

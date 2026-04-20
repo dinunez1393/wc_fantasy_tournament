@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% load custom_tags %}
+
+{% block title %}
+{{ play }} | {{ site_title }}
+{% endblock %}
+
+{% block css_files %}
+    <link rel="stylesheet" href="{% static 'core/css/predictions.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% include "core/partials/navbar.html" %}
+
+    {% if stage_with_empty %}
+        <section class="reminder-for-empty">
+            <h2>{% trans "REMINDER" %}</h2>
+            <p>{% trans "Don't forget you still have to fill predictions for matches in the following stages:" %}</p>
+            <ul>
+                {% for stage in stage_with_empty %}
+                    <li>{{ stage }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    <section class="reminder-for-empty">
+        <p>
+            {% trans "Cutoff for on-time submission of predictions to get full range of points" %}:
+            {{ cutoff_time_display|date:"l, F j, Y | g:i A" }}
+        </p>
+    </section>
+
+    <a class="tournament-phase" href="?stage=group">{{ group_stage }}</a>
+    <a class="tournament-phase" href="?stage=knockout">{{ knockout_stage }}</a>
+
+    <form method="post" class="form-predictions">
+        {% csrf_token %}
+
+        {% if messages %}
+            <section class="form-success">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </section>
+        {% elif success_saves %}
+            <section class="form-success">
+                {% trans "Your predictions have been saved successfully." %}
+            </section>
+        {% endif %}
+
+        {% if errors %}
+            <section class="form-errors">
+                <ul>
+                    {% for match_id, msg in errors.items %}
+                        <li>{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        <button class="save" type="submit">{{ save }}</button>
+
+        {% regroup predictions by match.tournament_phase as phase_list %}
+
+        {% for phase in phase_list %}
+            <details class="tournament-phase-section">
+
+                <summary class="tournament-phase-section-title">
+                    {{ phase.grouper.get_name }}
+                </summary>
+
+                {% for p in phase.list %}
+                    <div class="match-block">
+
+                        <p class="date-info">
+                            {% trans "Match date" %}: {{ p.match.match_datetime|date:"l, F j, Y | g:i A" }}
+                        </p>
+
+                        <p class="match-block">
+                            <a href="#" class="match-link">
+                                <img class="country-flag" src="{{ p.match.rival1.flag_img.url }}">
+                                {{ p.match.rival1.get_name }}
+                                vs.
+                                <img class="country-flag" src="{{ p.match.rival2.flag_img.url }}">
+                                {{ p.match.rival2.get_name }}
+                            </a>
+
+                            <span class="actual-scores">
+                                {% if p.match.rival1_score_under90 is not None %}
+                                    <span class="score-block">
+                                        <span class="score">
+                                            {{ p.match.rival1_score_under90 }}
+                                            -
+                                            {{ p.match.rival2_score_under90 }}
+                                        </span>
+                                        <span class="score-label">{% trans "Actual" %}</span>
+                                    </span>
+                                {% endif %}
+                                {% if p.match.rival1_score_et is not None %}
+                                    <span class="score-block">
+                                        <span class="score">
+                                            {{ p.match.rival1_score_et }}
+                                            -
+                                            {{ p.match.rival2_score_et }}
+                                        </span>
+                                        <span class="score-label">{% trans "Actual E.T." %}</span>
+                                    </span>
+                                {% endif %}
+                                {% if p.match.rival1_score_ps is not None %}
+                                    <span class="score-block">
+                                        <span class="score">
+                                            {{ p.match.rival1_score_ps }}
+                                            -
+                                            {{ p.match.rival2_score_ps }}
+                                        </span>
+                                        <span class="score-label">{% trans "Actual P.K." %}</span>
+                                    </span>
+                                {% endif %}
+                            </span>
+
+                            <span
+                                class="user-predictions  {% if p.match.id in errors %}invalid-input{% endif %}"
+                                data-match-id="{{ p.match.id }}"
+                                data-is-group-stage="{% if p.match.tournament_phase.is_group_stage %}true{% else %}false{% endif %}"
+                            >
+                                {% if p.rival1_score_under90_prediction is not None %}
+                                    <span class="score-block prediction-block">
+                                        <span class="score">
+                                            {{ p.rival1_score_under90_prediction }}
+                                            -
+                                            {{ p.rival2_score_under90_prediction }}
+                                        </span>
+                                        <span class="score-label">{% trans "Yours" %}</span>
+                                    </span>
+                                {% elif p.match.match_datetime > now_plus_1h %}
+                                    <span class="score-input">
+                                        {% with key="r1_"|make_key:p.match.id %}
+                                            <input class="score-input" type="number" name="r1_{{ p.match.id }}"
+                                            {% if key in sticky_values %}
+                                               value="{{ sticky_values|get_item:key|default_if_none:'' }}"
+                                            {% endif %}
+                                            >
+                                        {% endwith %}
+                                        -
+                                        {% with key="r2_"|make_key:p.match.id %}
+                                            <input class="score-input" type="number" name="r2_{{ p.match.id }}"
+                                            {% if key in sticky_values %}
+                                               value="{{ sticky_values|get_item:key|default_if_none:'' }}"
+                                            {% endif %}
+                                            >
+                                        {% endwith %}
+                                    </span>
+                                {% endif %}
+
+                                {% if not p.match.tournament_phase.is_group_stage %}
+                                    {% if p.rival1_score_under90_prediction is not None %}
+                                        {% if p.rival1_score_et_prediction is not None %}
+                                            <span class="score-block prediction-block">
+                                                <span class="score">
+                                                    {{ p.rival1_score_et_prediction }}
+                                                    -
+                                                    {{ p.rival2_score_et_prediction }}
+                                                </span>
+                                                <span class="score-label">{% trans "Yours E.T." %}</span>
+                                            </span>
+                                        {% endif %}
+                                        {% if p.rival1_score_ps_prediction is not None %}
+                                            <span class="score-block prediction-block">
+                                                <span class="score">
+                                                    {{ p.rival1_score_ps_prediction }}
+                                                    -
+                                                    {{ p.rival2_score_ps_prediction }}
+                                                </span>
+                                                <span class="score-label">{% trans "Yours P.K." %}</span>
+                                            </span>
+                                        {% endif %}
+                                    {% elif p.match.match_datetime > now_plus_1h %}
+                                        <span class="score-input">
+                                            {% with key="r1_et_"|make_key:p.match.id %}
+                                                <input class="score-input" placeholder='{% trans "E.T." %}'
+                                                       type="number" name="r1_et_{{ p.match.id }}"
+                                                {% if key in sticky_values %}
+                                                    value="{{ sticky_values|get_item:key|default_if_none:'' }}"
+                                                {% endif %}
+                                                >
+                                            {% endwith %}
+                                                -
+                                            {% with key="r2_et_"|make_key:p.match.id %}
+                                                <input class="score-input" placeholder='{% trans "E.T." %}'
+                                                       type="number" name="r2_et_{{ p.match.id }}"
+                                                {% if key in sticky_values %}
+                                                    value="{{ sticky_values|get_item:key|default_if_none:'' }}"
+                                                {% endif %}
+                                                >
+                                            {% endwith %}
+                                        </span>
+                                        <span class="score-input">
+                                            {% with key="r1_pk_"|make_key:p.match.id %}
+                                                <input class="score-input" placeholder='{% trans "P.K." %}'
+                                                       type="number" name="r1_pk_{{ p.match.id }}"
+                                                {% if key in sticky_values %}
+                                                    value="{{ sticky_values|get_item:key|default_if_none:'' }}"
+                                                {% endif %}
+                                                >
+                                            {% endwith %}
+                                                -
+                                            {% with key="r2_pk_"|make_key:p.match.id %}
+                                                <input class="score-input" placeholder='{% trans "P.K." %}'
+                                                       type="number" name="r2_pk_{{ p.match.id }}"
+                                                {% if key in sticky_values %}
+                                                    value="{{ sticky_values|get_item:key|default_if_none:'' }}"
+                                                {% endif %}
+                                                >
+                                            {% endwith %}
+                                        </span>
+                                    {% endif %}
+                                {% endif %}
+                            </span>
+
+                            {% if p.points_earned is None and p.rival1_score_under90_prediction is not None and p.match.match_datetime > now_plus_1h %}
+                                <button class="edit" type="button">{% trans "Edit" %}</button>
+                            {% elif p.points_earned is not None %}
+                                <span class="score-block">
+                                    <span class="score points-earned">{{ p.points_earned }}</span>
+                                    <span class="score-label">{% trans "Points Earned" %}</span>
+                                </span>
+                            {% endif %}
+
+                        </p>
+
+                        <p class="date-info">
+                            {% if p.last_allowed_edit is not None %}
+                                {% trans "Last update by you" %}: {{ p.last_allowed_edit|date:"l, F j, Y | g:i A" }}
+                            {% endif %}
+                        </p>
+
+                    </div>
+                {% endfor %}
+
+            </details>
+        {% endfor %}
+
+        {% if messages %}
+            <section class="form-success">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </section>
+        {% elif success_saves %}
+            <section class="form-success">
+                {% trans "Your predictions have been saved successfully." %}
+            </section>
+        {% endif %}
+
+        {% if errors %}
+            <section class="form-errors">
+                <ul>
+                    {% for match_id, msg in errors.items %}
+                        <li>{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        <button class="save" type="submit">{{ save }}</button>
+
+    </form>
+
+    <section class="how-to-info">
+        <h2 class="how-to-info-title">{% trans "How to Play" %}</h2>
+        <ul class="how-to-info-list">
+            <li>{% trans "For the first 90 minutes of any match you can put any score." %}</li>
+            <li>
+                {% trans "For knockout stage: Extra time and penalty kicks fields are optional, but the final score must not end in a draw. " %}
+                {% trans "If your prediction does not go beyond the first 90 minutes, then just leave extra time and penalty shootout fields blank." %}
+            </li>
+            <li>
+                {% trans "For knockout stage: If you believe that a match would end in the first 90 minutes, then leave " %}
+                {% trans "blank the spaces for E.T. and P.K. Same if you believe that a match would end on E.T., then " %}
+                {% trans "leave blank the spaces for P.K." %}
+            </li>
+            <li>
+                {% trans "For knockout stage: for extra time fields, the score must either be the same as the 90 minutes or greater. If you put a tied score for extra time, make sure to fill out penalty kicks score as well." %}
+            </li>
+            <li>{% trans "For knockout stage: you can put any score that you want for penalty kicks, but it must not end in a draw." %}</li>
+            <li>{% trans "If you leave any match empty it will be considered as 0 points once the match date passes." %}</li>
+            <li>{% trans "You have until one hour before any match to submit a score." %}</li>
+            <li>
+                {% trans "Remember to submit scores before a tournament phase begins (group stage, and each of the knockout stages). If you submit scores after a tournament phase has begun it will be considered as late. That means you will still receive points, but not the full range. Read the game" %}
+                <a href="{% url 'rules' %}">{{ rules }}</a> {% trans "for more details." %}
+            </li>
+        </ul>
+    </section>
+
+{% endblock %}
+
+{% block js_files %}
+<script src="{% static 'core/js/predictions.js' %}"></script>
+{% endblock %}

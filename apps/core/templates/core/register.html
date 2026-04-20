@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+{{ register }} | {{ site_title }}
+{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'core/css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% include "core/partials/navbar.html" %}
+
+    {% if user.is_authenticated %}
+        <p class="warning">{% trans "To register a new user you need to log out first" %}</p>
+    {% else %}
+        <form class="form-login" method="POST">
+            {% csrf_token %}
+
+            <h1>{{ register }}</h1>
+
+            {% for field in form %}
+                <div>
+                  {{ field.label_tag }}
+                  {{ field }}
+                  {% if field.errors %}
+                    <div class="error">{{ field.errors }}</div>
+                  {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit">{{ register }}</button>
+        </form>
+        <p class="note">
+            {% trans "After registration is successful your login username is <strong><em>your_firstname.your_lastname</em></strong>. " %}
+            {% trans "e.g. John Doe → john.doe" %}
+        </p>
+    {% endif %}
+{% endblock %}

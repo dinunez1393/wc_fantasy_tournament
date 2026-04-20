@@ -1,0 +1,64 @@
+h1 {
+    text-align: left;
+    font-weight: bold;
+    font-size: 2.5rem;
+    color: white;
+    padding: 10px 20px;
+    margin-bottom: 1rem;
+    margin-left: 1rem;
+}
+
+h2 {
+    text-align: left;
+    color: white;
+    padding: 6px 10px;
+    margin-bottom: 1rem;
+    margin-left: 1rem;
+}
+
+html, body {
+    height: 100%;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-size: cover;
+    background-repeat: repeat;
+    background-position: center;
+}
+
+.navbar {
+    background-color: rgba(34, 34, 34, 0.8);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar .nav-left {
+    display: flex;
+    gap: 15px;
+}
+
+.navbar .nav-right {
+    margin-left: auto;   /* pushes everything right */
+    display: flex;
+    gap: 15px;
+}
+
+.navbar a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 6px 10px;
+}
+
+.navbar a:hover {
+    color: #4da3ff;
+}
+
+.navbar a:active {
+    background-color: #555;
+}

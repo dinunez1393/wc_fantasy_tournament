@@ -1,0 +1,5 @@
+1) Translation in Django using i18n concept -- https://chatgpt.com/c/695ad4b2-ef9c-8330-9768-4cdcb437d1de
+2) Django Admin actions - e.g. the functions to execute in the backend, like updating a scores table -- https://chatgpt.com/c/69765b9a-5df4-832b-bddd-a53ac761906c
+4) Authorization: Rendering user specific data -- https://chatgpt.com/c/6995f1b4-a9d0-832a-ad5b-6710a9dae979
+5) Authentication: Rendering page elements depending on user login/logout -- https://chatgpt.com/c/6998d9ac-f930-8325-b99e-86eb9efd360a
+6) Admin password: Change password of a user with Admin -- https://chatgpt.com/c/69bf4b5a-3678-832f-aad9-62edd1568805

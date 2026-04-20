@@ -1,0 +1,46 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="icon" href="{% static 'images/trophy_favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/base_style.css' %}">
+    {% block css_files %}{% endblock %}
+</head>
+<body>
+    <form style="display:none;">
+        {% csrf_token %}
+    </form>
+
+    <script>
+        const images = [
+                "{% static 'images/free_stadium.png' %}",
+                "{% static 'images/world_cup_ground.png' %}",
+                "{% static 'images/rise_world_cup.png' %}",
+                "{% static 'images/ai_players_tunnel.png' %}",
+                "{% static 'images/ai_stadium_areal_view.png' %}",
+                "{% static 'images/ai_football_stadium.png' %}",
+                "{% static 'images/ai_lifting_trophy2.png' %}",
+                "{% static 'images/ai_stadium_bright_lights.png' %}",
+                "{% static 'images/ai_stadium_flags.png' %}",
+                "{% static 'images/ai_lifting_trophy.png' %}",
+        ];
+
+        const randomImage = images[Math.floor(Math.random() * images.length)];
+
+        document.body.style.backgroundImage = `url('${randomImage}')`;
+    </script>
+
+    <script src="{% static 'js/detect_timezone.js' %}"></script>
+
+    {% block content %}
+    {% endblock %}
+
+    {% block js_files %}
+    {% endblock %}
+
+</body>
+</html>

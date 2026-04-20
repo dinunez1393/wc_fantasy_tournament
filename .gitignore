@@ -1,0 +1,6 @@
+.venv
+.idea
+*.sqlite3
+.env
+fx3-tournament.com.pem
+fx3-tournament.com.key

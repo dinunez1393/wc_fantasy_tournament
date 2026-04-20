@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+{{ home }} | {{ site_title }}
+{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'core/css/index.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% include "core/partials/navbar.html" %}
+
+    {% if user.is_authenticated %}
+        <h1>{{ welcome }} {{ user.first_name }}</h1>
+    {% else %}
+        <h1>{{ welcome }}</h1>
+        <h2>{% trans "Log in to start playing" %}!</h2>
+    {% endif %}
+
+{% endblock %}

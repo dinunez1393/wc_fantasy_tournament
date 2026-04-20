@@ -1,0 +1,839 @@
+# Spanish Translation of the 2026 World Cup - Fantasy Tournament website
+# Copyright (C) 2026
+# This file is distributed under the same license as the PACKAGE package.
+# Diego Nuñez <dinunz1247@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-18 13:40-0400\n"
+"PO-Revision-Date: 2026-02-01 19:27-0500\n"
+"Last-Translator: Diego Nuñez <dinunz1247@gmail.com>\n"
+"Language-Team: Español <es@li.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+
+#: .\apps\core\forms.py:38
+#, python-format
+msgid ""
+"%(fn)s %(ln)s, you are not in the invitation list. If you wish to play "
+"please contact the administrator."
+msgstr ""
+"%(fn)s %(ln)s, no estás en la lista de invitados. Si deseas participar, por "
+"favor contacta al administrador."
+
+#: .\apps\core\forms.py:48
+msgid "A user with this name already exists."
+msgstr "Un usuario con ese nombre ya existe."
+
+#: .\apps\core\templates\core\account.html:30
+msgid "Name"
+msgstr "Nombre"
+
+#: .\apps\core\templates\core\account.html:50
+#: .\apps\core\templates\core\partials\navbar.html:29
+msgid "Change Password"
+msgstr "Cambiar Contraseña"
+
+#: .\apps\core\templates\core\index.html:20
+msgid "Log in to start playing"
+msgstr "Inicia sesión para empezar a jugar"
+
+#: .\apps\core\templates\core\login.html:42
+msgid "If you forgot your password please contact the Admin"
+msgstr "Si olvidaste tu contraseña por favor contacta al administrador"
+
+#: .\apps\core\templates\core\partials\navbar.html:6 .\templates\404.html:18
+#: .\utils\common_translations.py:32
+msgid "Home"
+msgstr "Inicio"
+
+#: .\apps\core\templates\core\partials\navbar.html:7
+#: .\utils\common_translations.py:35
+msgid "Rules"
+msgstr "Reglas"
+
+#: .\apps\core\templates\core\partials\navbar.html:9
+#: .\utils\common_translations.py:34
+msgid "Play"
+msgstr "Jugar"
+
+#: .\apps\core\templates\core\partials\navbar.html:10
+msgid "See Results"
+msgstr "Ver Resultados"
+
+#: .\apps\core\templates\core\partials\navbar.html:18
+#: .\utils\common_translations.py:37
+msgid "Log out"
+msgstr "Cerrar Sesión"
+
+#: .\apps\core\templates\core\partials\navbar.html:21
+#: .\utils\common_translations.py:36
+msgid "Log in"
+msgstr "Iniciar Sesión"
+
+#: .\apps\core\templates\core\partials\navbar.html:22
+#: .\utils\common_translations.py:41
+msgid "Register"
+msgstr "Regístrate"
+
+#: .\apps\core\templates\core\predictions.html:19
+msgid "REMINDER"
+msgstr "RECORDATORIO"
+
+#: .\apps\core\templates\core\predictions.html:20
+msgid ""
+"Don't forget you still have to fill predictions for matches in the following "
+"stages:"
+msgstr ""
+"No olvides que aún tienes que llenar tus predicciones para los partidos en "
+"las siguientes fases:"
+
+#: .\apps\core\templates\core\predictions.html:31
+msgid ""
+"Cutoff for on-time submission of predictions to get full range of points"
+msgstr ""
+"Fecha límite para mandar tus predicciones a tiempo y recibir puntaje completo"
+
+#: .\apps\core\templates\core\predictions.html:50
+#: .\apps\core\templates\core\predictions.html:254 .\apps\core\views.py:408
+msgid "Your predictions have been saved successfully."
+msgstr "Tus predicciones han sido guardadas de manera exitosa."
+
+#: .\apps\core\templates\core\predictions.html:79
+msgid "Match date"
+msgstr "Fecha del partido"
+
+#: .\apps\core\templates\core\predictions.html:99
+msgid "Actual"
+msgstr "Real"
+
+#: .\apps\core\templates\core\predictions.html:109
+msgid "Actual E.T."
+msgstr "T.E. Real"
+
+#: .\apps\core\templates\core\predictions.html:119
+msgid "Actual P.K."
+msgstr "Penales Real"
+
+#: .\apps\core\templates\core\predictions.html:136
+msgid "Yours"
+msgstr "Tuyo"
+
+#: .\apps\core\templates\core\predictions.html:167
+msgid "Yours E.T."
+msgstr "T.E. Tuyo"
+
+#: .\apps\core\templates\core\predictions.html:177
+msgid "Yours P.K."
+msgstr "Penales Tuyo"
+
+#: .\apps\core\templates\core\predictions.html:183
+#: .\apps\core\templates\core\predictions.html:192
+msgid "E.T."
+msgstr "T.E."
+
+#: .\apps\core\templates\core\predictions.html:202
+#: .\apps\core\templates\core\predictions.html:211
+msgid "P.K."
+msgstr "P."
+
+#: .\apps\core\templates\core\predictions.html:224
+msgid "Edit"
+msgstr "Editar"
+
+#: .\apps\core\templates\core\predictions.html:228
+msgid "Points Earned"
+msgstr "Puntos Ganados"
+
+#: .\apps\core\templates\core\predictions.html:236
+msgid "Last update by you"
+msgstr "Última actualización tuya"
+
+#: .\apps\core\templates\core\predictions.html:273
+msgid "How to Play"
+msgstr "Como Jugar"
+
+#: .\apps\core\templates\core\predictions.html:275
+msgid "For the first 90 minutes of any match you can put any score."
+msgstr ""
+"Para el tiempo reglamentario de 90 minutos de cualquier partido puedes poner "
+"cualquier resultado en el marcador."
+
+#: .\apps\core\templates\core\predictions.html:277
+msgid ""
+"For knockout stage: Extra time and penalty kicks fields are optional, but "
+"the final score must not end in a draw. "
+msgstr ""
+"Para la fase de eliminación directa: Los espacios para tiempo extra y "
+"penales son opcionales, pero el resultado final del partido no debe terminar "
+"en empate. "
+
+#: .\apps\core\templates\core\predictions.html:278
+msgid ""
+"If your prediction does not go beyond the first 90 minutes, then just leave "
+"extra time and penalty shootout fields blank."
+msgstr ""
+"Si tu predicción no va más allá del tiempo reglamentario de 90 minutos, "
+"entonces solo deja los espacios de tiempo extra y penales en blanco."
+
+#: .\apps\core\templates\core\predictions.html:281
+msgid ""
+"For knockout stage: If you believe that a match would end in the first 90 "
+"minutes, then leave "
+msgstr ""
+"Para la fase de eliminación directa: Si crees que el partido terminará en "
+"los 90 minutos reglamentarios, entonces deja "
+
+#: .\apps\core\templates\core\predictions.html:282
+msgid ""
+"blank the spaces for E.T. and P.K. Same if you believe that a match would "
+"end on E.T., then "
+msgstr ""
+"en blanco los espacios para T.E. y P. Igualmente si crees que el partido "
+"terminará en T.E., entonces "
+
+#: .\apps\core\templates\core\predictions.html:283
+msgid "leave blank the spaces for P.K."
+msgstr "deja en blanco los espacios para P."
+
+#: .\apps\core\templates\core\predictions.html:286
+msgid ""
+"For knockout stage: for extra time fields, the score must either be the same "
+"as the 90 minutes or greater. If you put a tied score for extra time, make "
+"sure to fill out penalty kicks score as well."
+msgstr ""
+"Para la fase de eliminación directa: ten en cuenta, en los espacios de "
+"tiempo extra, el resultado del marcador debe ser o igual al de los 90 "
+"minutos reglamentarios o mayor. Si pones un resultado de empate en el tiempo "
+"extra asegúrate de llenar los espacios de los penales también."
+
+#: .\apps\core\templates\core\predictions.html:288
+msgid ""
+"For knockout stage: you can put any score that you want for penalty kicks, "
+"but it must not end in a draw."
+msgstr ""
+"Para la fase de eliminación directa: en los espacios de los penales puedes "
+"poner cualquier resultado, solo asegúrate que no sea un resultado de empate."
+
+#: .\apps\core\templates\core\predictions.html:289
+msgid ""
+"If you leave any match empty it will be considered as 0 points once the "
+"match date passes."
+msgstr ""
+"Si dejas predicciones vacías para cualquier partido será considerado como 0 "
+"puntos una vez que la fecha del partido haya pasado."
+
+#: .\apps\core\templates\core\predictions.html:290
+msgid "You have until one hour before any match to submit a score."
+msgstr ""
+"Tienes en total hasta una hora antes de que empiece cualquier partido para "
+"enviar tu predicción."
+
+#: .\apps\core\templates\core\predictions.html:292
+msgid ""
+"Remember to submit scores before a tournament phase begins (group stage, and "
+"each of the knockout stages). If you submit scores after a tournament phase "
+"has begun it will be considered as late. That means you will still receive "
+"points, but not the full range. Read the game"
+msgstr ""
+"Recuerda que es mejor enviar tus predicciones antes que empiece cualquier "
+"fase del torneo (la fase de grupos y cada una de las fases de eliminación "
+"directa). Si envías tus predicciones después que haya empezado alguna de las "
+"fases del torneo será considerado como tarde. Es decir, que aún recibirás "
+"puntos, pero no el puntaje completo. Lee las"
+
+#: .\apps\core\templates\core\predictions.html:293
+msgid "for more details."
+msgstr "del juego para más detalles."
+
+#: .\apps\core\templates\core\register.html:17
+msgid "To register a new user you need to log out first"
+msgstr "Para registrar un nuevo usuario debes de cerrar esta sesión primero."
+
+#: .\apps\core\templates\core\register.html:43
+msgid ""
+"After registration is successful your login username is "
+"<strong><em>your_firstname.your_lastname</em></strong>. "
+msgstr ""
+"Una vez que te hayas registrado de manera exitosa tu nombre de usuario para "
+"entrar es <strong><em>tu_primernombre.tu_primerapellido</em></strong>. "
+
+#: .\apps\core\templates\core\register.html:44
+msgid "e.g. John Doe → john.doe"
+msgstr "por ejemplo: John Doe → john.doe"
+
+#: .\apps\core\templates\core\rules.html:17
+msgid "Game Rules"
+msgstr "Reglas del Juego"
+
+#: .\apps\core\templates\core\rules.html:19
+msgid ""
+"The main goal of the game is to correctly predict the result of each match "
+"(win/lose/draw) and the match score."
+msgstr ""
+"La meta principal del juego es que adivines correctamente el resultado de "
+"cada partido (ganado/perdido/empate) y el marcador de cada partido."
+
+#: .\apps\core\templates\core\rules.html:21
+msgid "The game consists of six phases:"
+msgstr "El juego consiste de seis etapas:"
+
+#: .\apps\core\templates\core\rules.html:23
+#: .\apps\core\templates\core\rules.html:41
+msgid "Group stage"
+msgstr "Fase de grupos"
+
+#: .\apps\core\templates\core\rules.html:24
+msgid "Knockout phase: Round of 32"
+msgstr "Fase de eliminación directa: Ronda de 32"
+
+#: .\apps\core\templates\core\rules.html:25
+msgid "Knockout phase: Round of 16"
+msgstr "Fase de eliminación directa: Octavos de final"
+
+#: .\apps\core\templates\core\rules.html:26
+msgid "Knockout phase: Quarter Finals"
+msgstr "Fase de eliminación directa: Cuartos de final"
+
+#: .\apps\core\templates\core\rules.html:27
+msgid "Knockout phase: Semi-finals"
+msgstr "Fase de eliminación directa: Semifinal"
+
+#: .\apps\core\templates\core\rules.html:28
+msgid "Third Place Match & Final"
+msgstr "Partido por el Tercer Lugar & La Gran Final"
+
+#: .\apps\core\templates\core\rules.html:32
+msgid ""
+"Each participant should submit their predictions before the start of each "
+"tournament phase."
+msgstr ""
+"Cada participante debería mandar sus predicciones antes del comienzo de cada "
+"etapa del torneo."
+
+#: .\apps\core\templates\core\rules.html:33
+msgid ""
+"If you send your predictions after the start of a tournament phase, it will "
+"be accepted, but for fewer points, as shown in the scoring system below."
+msgstr ""
+"Si envías tus predicciones después del comienzo de alguna de las etapas, aún "
+"será aceptado, pero por menos puntos, así como está mostrado en el sistema "
+"de puntaje a continuación."
+
+#: .\apps\core\templates\core\rules.html:35
+msgid ""
+"Prediction submissions for matches that have already been played are "
+"<strong>NOT</strong> allowed."
+msgstr ""
+"Predicciones para partidos cuyas fechas de juego ya han pasado <strong>NO "
+"SERÁN</strong> aceptadas."
+
+#: .\apps\core\templates\core\rules.html:38
+msgid "Scoring System"
+msgstr "Sistema de Puntaje"
+
+#: .\apps\core\templates\core\rules.html:43
+msgid ""
+"<strong>5 points:</strong> when you predict the winner (or draw) and the "
+"match score."
+msgstr ""
+"<strong>5 puntos:</strong> cuando predices correctamente el ganador del "
+"partido (o empate) y también el marcador."
+
+#: .\apps\core\templates\core\rules.html:44
+msgid ""
+"<strong>4 points:</strong> when you predict the winner (or draw) and the "
+"right goal difference."
+msgstr ""
+"<strong>4 puntos:</strong> cuando predices correctamente el ganador del "
+"partido (o empate) y también la diferencia de goles correcta."
+
+#: .\apps\core\templates\core\rules.html:45
+msgid ""
+"<strong>3 points:</strong> when you predict the winner and the score of one "
+"team."
+msgstr ""
+"<strong>3 puntos:</strong> cuando predices el ganador del partido y el "
+"marcador de un solo equipo."
+
+#: .\apps\core\templates\core\rules.html:46
+msgid ""
+"<strong>2 points:</strong> when you predict the winner (or draw), but not "
+"the exact match score of either team."
+msgstr ""
+"<strong>2 puntos:</strong> cuando predices el ganador del partido (o "
+"empate), pero no el marcador exacto de ninguno de los equipos."
+
+#: .\apps\core\templates\core\rules.html:47
+msgid ""
+"<strong>1 point:</strong> when your prediction is wrong, but you predict the "
+"score of one team."
+msgstr ""
+"<strong>1 punto:</strong> cuando tu predicción es incorrecta, pero predices "
+"aunque sea el marcador de un solo equipo."
+
+#: .\apps\core\templates\core\rules.html:48
+#: .\apps\core\templates\core\rules.html:72
+msgid "<strong>0 points:</strong> when your prediction is wrong."
+msgstr ""
+"<strong>0 puntos:</strong> cuando tu predicción es totalmente incorrecta."
+
+#: .\apps\core\templates\core\rules.html:49
+#: .\apps\core\templates\core\rules.html:73
+msgid ""
+"<strong>-1 point:</strong> when your submission is late; i.e. after a "
+"tournament phase has started; except when you earned only 1 or 0 points."
+msgstr ""
+"<strong>-1 point:</strong> cuando envías tu predicción tarde; es decir, "
+"después que haya empezado una fase del torneo; excepto cuando solo ganas 1 o "
+"0 puntos."
+
+#: .\apps\core\templates\core\rules.html:53
+msgid "Knockout stage, Third place match, and The Final"
+msgstr "Fase de eliminación directa, Partido de tercer lugar, y La Gran Final"
+
+#: .\apps\core\templates\core\rules.html:55
+msgid ""
+"<strong>5 points:</strong> when you predict the winner (or draw) and the "
+"match score in the first 90 minutes."
+msgstr ""
+"<strong>5 puntos:</strong> cuando predices el ganador del partido (o empate) "
+"y también el marcador en los 90 minutos reglamentarios."
+
+#: .\apps\core\templates\core\rules.html:56
+msgid ""
+"<strong>4 points:</strong> when you predict the winner (or draw) and the "
+"right goal difference in the first 90 minutes."
+msgstr ""
+"<strong>4 puntos:</strong> cuando predices el ganador del partido (o empate) "
+"y también la diferencia de goles correcta en los 90 minutos reglamentarios."
+
+#: .\apps\core\templates\core\rules.html:57
+msgid ""
+"<strong>3 points:</strong> when you predict the winner and the score of one "
+"team in the first 90 minutes."
+msgstr ""
+"<strong>3 puntos:</strong> cuando predices el ganador del partido y el "
+"marcador de un solo equipo en los 90 minutos reglamentarios."
+
+#: .\apps\core\templates\core\rules.html:58
+msgid ""
+"<strong>2 points:</strong> when you predict the winner (or draw), but not "
+"the exact match score of either team in the first 90 minutes."
+msgstr ""
+"<strong>2 puntos:</strong> cuando predices el ganador del partido (o "
+"empate), pero no el marcador exacto de ninguno de los equipos en los 90 "
+"minutos reglamentarios."
+
+#: .\apps\core\templates\core\rules.html:59
+msgid ""
+"<strong>1 point:</strong> when your prediction is wrong, but you predict the "
+"score of one team in the first 90 minutes."
+msgstr ""
+"<strong>1 punto:</strong> cuando tu predicción es incorrecta, pero predices "
+"aunque sea el marcador de un solo equipo en los 90 minutos reglamentarios."
+
+#: .\apps\core\templates\core\rules.html:60
+msgid "<strong>Bonus points:</strong>"
+msgstr "<strong>Puntos extra:</strong>"
+
+#: .\apps\core\templates\core\rules.html:62
+msgid ""
+"<strong>+1:</strong> if you predicted that the match extended to extra time "
+"and/or penalties."
+msgstr ""
+"<strong>+1:</strong> si predices que el partido se alargará a tiempo extra y/"
+"o penales."
+
+#: .\apps\core\templates\core\rules.html:63
+msgid "<strong>+4:</strong> if you predicted the right score in extra time."
+msgstr ""
+"<strong>+4:</strong> si predices el marcador correcto en el tiempo extra."
+
+#: .\apps\core\templates\core\rules.html:64
+msgid ""
+"<strong>+4:</strong> if you predicted the right score in the penalty "
+"shootout."
+msgstr "<strong>+4:</strong> si predices el marcador correcto en los penales."
+
+#: .\apps\core\templates\core\rules.html:65
+msgid ""
+"<strong>+3:</strong> if you predicted the right goal difference in extra "
+"time."
+msgstr ""
+"<strong>+3:</strong> si predices la diferencia de goles correcta en el "
+"tiempo extra."
+
+#: .\apps\core\templates\core\rules.html:66
+msgid ""
+"<strong>+3:</strong> if you predicted the right goal difference in the "
+"penalty shootout."
+msgstr ""
+"<strong>+3:</strong> si predices la diferencia de goles correcta en los "
+"penales."
+
+#: .\apps\core\templates\core\rules.html:67
+msgid ""
+"<strong>+2:</strong> if you predicted the winner and the score of one team "
+"in extra time."
+msgstr ""
+"<strong>+2:</strong> si predices el ganador y el marcador de un solo equipo "
+"en el tiempo extra."
+
+#: .\apps\core\templates\core\rules.html:68
+msgid ""
+"<strong>+2:</strong> if you predicted the winner and the score of one team "
+"in the penalty shootout."
+msgstr ""
+"<strong>+2:</strong> si predices el ganador y el marcador de un solo equipo "
+"en los penales."
+
+#: .\apps\core\templates\core\rules.html:69
+msgid ""
+"<strong>+1:</strong> if your extra time prediction is wrong, but you predict "
+"the extra time score of one team."
+msgstr ""
+"<strong>+1:</strong> si tu predicción del tiempo extra es incorrecta, pero "
+"predices el marcador de un solo equipo en el tiempo extra."
+
+#: .\apps\core\templates\core\rules.html:70
+msgid ""
+"<strong>+1:</strong> if your penalty shootout prediction is wrong, but you "
+"predict the penalty shootout score of one team."
+msgstr ""
+"<strong>+1:</strong> si tu predicción de los penales es incorrecta, pero "
+"predices el marcador de un solo equipo en los penales."
+
+#: .\apps\core\templates\core\rules.html:77
+msgid "NOTE👀:"
+msgstr "OJO👀:"
+
+#: .\apps\core\templates\core\rules.html:78
+msgid "Remember that in order to obtain "
+msgstr "Recuerda que para poder obtener "
+
+#: .\apps\core\templates\core\rules.html:78
+msgid "bonus points"
+msgstr "puntos extra"
+
+#: .\apps\core\templates\core\rules.html:78
+msgid ", the actual match must first extend to at least extra time."
+msgstr ""
+", el partido en sí debe primero extenderse a por lo menos tiempo extra."
+
+#: .\apps\core\templates\core\rules.html:79
+msgid ""
+"Keep in mind that not all matches in a knockout stage extend beyond the "
+"first 90 minutes. Be prudent and use good judgment when making your "
+"predictions for knockout stage matches, including the match for the third "
+"place and the final."
+msgstr ""
+"Ten presente que no todos los partidos de las etapas de eliminación directa "
+"van más allá de los 90 minutos reglamentarios. Sé prudente y usa buen juicio "
+"cuando hagas tus predicciones para las etapas de eliminación directa, "
+"incluyendo el partido por el tercer lugar y la gran final."
+
+#: .\apps\core\templates\core\rules.html:82
+#: .\apps\core\templates\core\rules.html:89
+#: .\apps\core\templates\core\rules.html:120
+msgid "NOTE:"
+msgstr "NOTA:"
+
+#: .\apps\core\templates\core\rules.html:83
+msgid ""
+"To get the points for goal difference, the inverse <strong><em>DOES NOT</"
+"em></strong>"
+msgstr ""
+"Para obtener puntos por diferencia de goles, el inverso de la diferencia "
+"<strong><em>NO</em></strong>"
+
+#: .\apps\core\templates\core\rules.html:84
+msgid ""
+" count. For example, if in an actual match ends with score <em>|TeamA 2 - 0 "
+"TeamB|</em>, and your prediction was <em>|TeamA 3 - 1 TeamB|</em>, then you "
+"got "
+msgstr ""
+" cuenta. Por ejemplo, si en un partido real el marcador termina <em>|EquipoA "
+"2 - 0 EquipoB|</em>, y tu predicción fué <em>|EquipoA 3 - 1 EquipoB|</em>, "
+"entonces si predijiste "
+
+#: .\apps\core\templates\core\rules.html:85
+msgid ""
+"the right goal difference, and you get the points. But if your prediction "
+"was <em>|TeamA 2 - 4 TeamB|</em>, then you don't get the points "
+msgstr ""
+"la diferencia de goles correcta, y obtienes los puntos. Pero si tu "
+"predicción fué <em>|EquipoA 2 - 4 EquipoB|</em>, entonces no obtienes puntos "
+
+#: .\apps\core\templates\core\rules.html:86
+msgid "for inverse goal difference."
+msgstr "por diferencia de goles inversa."
+
+#: .\apps\core\templates\core\rules.html:90
+msgid ""
+"<strong><em>Normal points and Bonus points - right score and right goal "
+"difference</em></strong> "
+msgstr ""
+"<strong><em>Puntos normales y Puntos extra - marcador correcto y diferencia "
+"de goles correcta</em></strong> "
+
+#: .\apps\core\templates\core\rules.html:91
+msgid ""
+"are <strong><em>mutually exclusive.</em></strong> Meaning, if you get points "
+"for the right score, "
+msgstr ""
+"son <strong><em>mutuamente exclusivos.</em></strong> Lo cual significa que "
+"si obtienes puntos por el marcador correcto, "
+
+#: .\apps\core\templates\core\rules.html:92
+msgid "then you don't get points again for the right goal difference."
+msgstr ""
+"entonces ya no obtienes puntos de nuevo por la diferencia de goles correcta."
+
+#: .\apps\core\templates\core\rules.html:98
+msgid "Participation price:"
+msgstr "Precio para participar:"
+
+#: .\apps\core\templates\core\rules.html:100
+msgid "Men: $50"
+msgstr "Hombres: $50"
+
+#: .\apps\core\templates\core\rules.html:101
+msgid "Women: $30"
+msgstr "Mujeres: $30"
+
+#: .\apps\core\templates\core\rules.html:104
+msgid "Prizes:"
+msgstr "Premios:"
+
+#: .\apps\core\templates\core\rules.html:106
+#, python-format
+msgid "First place: 70%% of the prize pool plus trophy"
+msgstr "Primer lugar: 70%% del bote más el trofeo"
+
+#: .\apps\core\templates\core\rules.html:107
+#, python-format
+msgid "Second place: 30%% of the prize pool minus $30"
+msgstr "Segundo lugar: 30%% del bote menos $30"
+
+#: .\apps\core\templates\core\rules.html:108
+msgid "Third place: $30"
+msgstr "Tercer lugar: $30"
+
+#: .\apps\core\templates\core\rules.html:113
+msgid "Participant registration:"
+msgstr "Para registrarse:"
+
+#: .\apps\core\templates\core\rules.html:115
+msgid "To register to play, go to "
+msgstr "Para registrarse y poder jugar, ve a "
+
+#: .\apps\core\templates\core\rules.html:116
+msgid ""
+"In the registration form, enter your first name, your last name, and create "
+"a password."
+msgstr ""
+"En el formulario de registración, pon tu primer nombre, tu primer apellido, "
+"y crea una contraseña."
+
+#: .\apps\core\templates\core\rules.html:117
+msgid ""
+"Once registration is successful, your login username is firstname.lastname. "
+"e.g. John Doe → john.doe"
+msgstr ""
+"Una vez que te registraste de manera exitosa, tu nombre de usuario es "
+"primernombre.primerapellido. Por ejemplo: John Doe → john.doe"
+
+#: .\apps\core\templates\core\rules.html:121
+msgid ""
+"Participation is <strong><em>by invitation only</em></strong>. If you wish "
+"to participate please contact the administrator."
+msgstr ""
+"La participación en este juego es <strong><em>solo por invitación</em></"
+"strong>. Si deseas participar por favor contacta al administrador."
+
+#: .\apps\core\views.py:230
+#, python-format
+msgid "%(stage)s: %(match)s → You need to fill scores for both teams."
+msgstr ""
+"%(stage)s: %(match)s → Necesitas llenar el marcador para ambos equipos."
+
+#: .\apps\core\views.py:240
+#, python-format
+msgid "%(stage)s: %(match)s → The score cannot be negative."
+msgstr "%(stage)s: %(match)s → El marcador no puede tener valores negativos."
+
+#: .\apps\core\views.py:246
+#, python-format
+msgid "%(stage)s: %(match)s → Only enter numeric values."
+msgstr "%(stage)s: %(match)s → Entra solo valores numéricos."
+
+#: .\apps\core\views.py:273
+#, python-format
+msgid ""
+"%(stage)s: %(match)s → When filling E.T. you must enter a score for both "
+"teams."
+msgstr ""
+"%(stage)s: %(match)s → Debes poner un marcador para ambos equipos si es que "
+"decides llenar los espacios de T.E."
+
+#: .\apps\core\views.py:282
+#, python-format
+msgid ""
+"%(stage)s: %(match)s → If the score for the first 90 minutes ends in a draw, "
+"you must fill E.T."
+msgstr ""
+"%(stage)s: %(match)s → Si pones un marcador de empate en los 90 minutos "
+"reglamentarios, debes llenar los espacios de T.E."
+
+#: .\apps\core\views.py:292
+#, python-format
+msgid "%(stage)s: %(match)s → The E.T. score cannot be negative."
+msgstr ""
+"%(stage)s: %(match)s → El marcador de T.E. no puede tener valores negativos."
+
+#: .\apps\core\views.py:299
+#, python-format
+msgid ""
+"%(stage)s: %(match)s → The E.T. score must either be the same as the 90 "
+"minutes score or greater."
+msgstr ""
+"%(stage)s: %(match)s → El marcador de T.E. debe o ser igual que el de los 90 "
+"minutos reglamentarios o mayor."
+
+#: .\apps\core\views.py:307
+#, python-format
+msgid "%(stage)s: %(match)s → Only enter numeric values for E.T."
+msgstr "%(stage)s: %(match)s → Entra solo valores numéricos para el T.E."
+
+#: .\apps\core\views.py:314
+#, python-format
+msgid ""
+"%(stage)s: %(match)s → To enter a score for E.T., the score for the first 90 "
+"minutes must end in a draw."
+msgstr ""
+"%(stage)s: %(match)s → Para poder poner un macador en el T.E., el  marcador "
+"de los 90 minutos reglamentarios debe de ser de empate."
+
+#: .\apps\core\views.py:324
+#, python-format
+msgid ""
+"%(stage)s: %(match)s → When filling P.K. you must enter a score for both "
+"teams."
+msgstr ""
+"%(stage)s: %(match)s → Debes poner un marcador para ambos equipos si es que "
+"decides llenar los espacios de los penales."
+
+#: .\apps\core\views.py:333
+#, python-format
+msgid ""
+"%(stage)s: %(match)s → If the score for E.T. ends in a draw, you must fill "
+"P.K."
+msgstr ""
+"%(stage)s: %(match)s → Si pones como empate el marcador del T.E., debes "
+"llenar los espacios de los penales."
+
+#: .\apps\core\views.py:343
+#, python-format
+msgid "%(stage)s: %(match)s → The P.K. score cannot be negative."
+msgstr ""
+"%(stage)s: %(match)s → El marcador de los penales no puede tener valores "
+"negativos."
+
+#: .\apps\core\views.py:350
+#, python-format
+msgid "%(stage)s: %(match)s → The P.K. score cannot end in a draw."
+msgstr ""
+"%(stage)s: %(match)s → El marcador de los penales no puede terminar en "
+"empate."
+
+#: .\apps\core\views.py:358
+#, python-format
+msgid "%(stage)s: %(match)s → Only enter numeric values for P.K."
+msgstr "%(stage)s: %(match)s → Entra solo valores numéricos para los penales."
+
+#: .\apps\core\views.py:365
+#, python-format
+msgid ""
+"%(stage)s: %(match)s → To enter a score for P.K., the score for E.T. must "
+"end in a draw."
+msgstr ""
+"%(stage)s: %(match)s → Para poder poner un macador en el T.E., el  marcador "
+"de los 90 minutos reglamentarios debe de ser de empate."
+
+#: .\templates\404.html:9 .\templates\404.html:22
+msgid "Page not found"
+msgstr "No se encontró la página"
+
+#: .\templates\404.html:23
+msgid "The site you are trying to access does not exist."
+msgstr "El lugar que tratas de visitar no existe."
+
+#: .\utils\common_translations.py:31
+msgid "2026 - Fantasy Tournament"
+msgstr "Torneo Fantasía - 2026"
+
+#: .\utils\common_translations.py:33
+msgid "Welcome"
+msgstr "Bienvenido"
+
+#: .\utils\common_translations.py:38
+msgid "Username"
+msgstr "Nombre de usuario"
+
+#: .\utils\common_translations.py:39
+msgid "Password"
+msgstr "Contraseña"
+
+#: .\utils\common_translations.py:40
+msgid "Password Confirmation"
+msgstr "Confirmación de Contraseña"
+
+#: .\utils\common_translations.py:42
+msgid "Account"
+msgstr "Cuenta"
+
+#: .\utils\common_translations.py:43
+msgid "First Name"
+msgstr "Primer Nombre"
+
+#: .\utils\common_translations.py:44
+msgid "Last Name"
+msgstr "Primer Apellido"
+
+#: .\utils\common_translations.py:45
+msgid "Save"
+msgstr "Guardar"
+
+#: .\utils\common_translations.py:46
+msgid "Group Stage"
+msgstr "Fase de Grupos"
+
+#: .\utils\common_translations.py:47
+msgid "Knockout Stage"
+msgstr "Fase de Eliminación Directa"
+
+#: .\utils\common_translations.py:48
+msgid "Extra Time"
+msgstr "Tiempo Extra"
+
+#: .\utils\common_translations.py:49
+msgid "Penalty Kicks"
+msgstr "Penales"
+
+#: .\wc_fantasy_tournament\settings.py:153
+msgid "English"
+msgstr "Inglés"
+
+#: .\wc_fantasy_tournament\settings.py:154
+msgid "Spanish"
+msgstr "Español"
+
+#~ msgid "Groups phase"
+#~ msgstr "Fase de grupos"

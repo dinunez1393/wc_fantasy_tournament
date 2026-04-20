@@ -1,0 +1,9 @@
+<!-- LANGUAGE SWITCHER -->
+<form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <select id="language-switcher" name="language" onchange="this.form.submit()">
+        <option value="en" {% if LANGUAGE_CODE == "en" %}selected{% endif %}>🇺🇸 English</option>
+        <option value="es" {% if LANGUAGE_CODE == "es" %}selected{% endif %}>🇪🇸 Español</option>
+    </select>
+</form>
