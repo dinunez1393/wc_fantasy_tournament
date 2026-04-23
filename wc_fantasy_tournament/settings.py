@@ -92,23 +92,24 @@ WSGI_APPLICATION = 'wc_fantasy_tournament.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
-POSTGRES_DEFAULT = GlobalConstants.get_env_variable(Indicators.POSTGRES_DEFAULT)
-SQLITE_DEFAULT = GlobalConstants.get_env_variable(Indicators.SQLITE_DEFAULT)
-
-DATABASES = {
-    POSTGRES_DEFAULT: {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': GlobalConstants.get_env_variable(Indicators.DB_NAME_POSTGRES_GCP),
-        'USER': GlobalConstants.get_env_variable(Indicators.USER_POSTGRES_DB_GCP),
-        'PASSWORD': GlobalConstants.get_env_variable(Indicators.USER_PW_POSTGRES_DB_GCP),
-        'HOST': GlobalConstants.get_env_variable(Indicators.HOST_POSTGRES_DB_GCP),
-        'PORT': GlobalConstants.get_env_variable(Indicators.PORT_POSTGRES_DB_PORT),
-    },
-    SQLITE_DEFAULT: {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if DEBUG:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': GlobalConstants.get_env_variable(Indicators.DB_NAME_POSTGRES_GCP),
+            'USER': GlobalConstants.get_env_variable(Indicators.USER_POSTGRES_DB_GCP),
+            'PASSWORD': GlobalConstants.get_env_variable(Indicators.USER_PW_POSTGRES_DB_GCP),
+            'HOST': GlobalConstants.get_env_variable(Indicators.HOST_POSTGRES_DB_GCP),
+            'PORT': GlobalConstants.get_env_variable(Indicators.PORT_POSTGRES_DB_PORT),
+        }
+    }
 
 
 # Password validation

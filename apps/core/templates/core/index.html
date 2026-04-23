@@ -13,11 +13,21 @@
 {% block content %}
     {% include "core/partials/navbar.html" %}
 
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="warning {{ message.tags }}">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
     {% if user.is_authenticated %}
-        <h1>{{ welcome }} {{ user.first_name }}</h1>
+        <h1 class="title-overlay">{{ welcome }} {{ user.first_name }}</h1>
     {% else %}
-        <h1>{{ welcome }}</h1>
-        <h2>{% trans "Log in to start playing" %}!</h2>
+        <h1 class="title-overlay">{{ welcome }}</h1>
+        <h2 class="title-overlay">{% trans "Log in to start playing" %}!</h2>
     {% endif %}
 
 {% endblock %}

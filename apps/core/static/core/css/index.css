@@ -16,6 +16,28 @@ h2 {
     margin-left: 1rem;
 }
 
+.title-overlay {
+    color: white;
+    background: rgba(0, 0, 0, 0.55);
+    display: inline-block;
+    border-radius: 8px;
+}
+
+.warning {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 28px 32px;
+    background: rgba(21, 20, 20, 0.7);
+    border: 2px solid #dab9b9;
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #dab9b9;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
 /* TABLET */
 @media (max-width: 768px) {
     h1 {

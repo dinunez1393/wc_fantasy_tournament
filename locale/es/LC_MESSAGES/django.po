@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 13:40-0400\n"
+"POT-Creation-Date: 2026-04-23 07:45-0400\n"
 "PO-Revision-Date: 2026-02-01 19:27-0500\n"
 "Last-Translator: Diego Nuñez <dinunz1247@gmail.com>\n"
 "Language-Team: Español <es@li.org>\n"
@@ -40,7 +40,7 @@ msgstr "Nombre"
 msgid "Change Password"
 msgstr "Cambiar Contraseña"
 
-#: .\apps\core\templates\core\index.html:20
+#: .\apps\core\templates\core\index.html:30
 msgid "Log in to start playing"
 msgstr "Inicia sesión para empezar a jugar"
 
@@ -101,7 +101,7 @@ msgstr ""
 "Fecha límite para mandar tus predicciones a tiempo y recibir puntaje completo"
 
 #: .\apps\core\templates\core\predictions.html:50
-#: .\apps\core\templates\core\predictions.html:254 .\apps\core\views.py:408
+#: .\apps\core\templates\core\predictions.html:254 .\apps\core\views.py:417
 msgid "Your predictions have been saved successfully."
 msgstr "Tus predicciones han sido guardadas de manera exitosa."
 
@@ -658,23 +658,29 @@ msgstr ""
 "La participación en este juego es <strong><em>solo por invitación</em></"
 "strong>. Si deseas participar por favor contacta al administrador."
 
-#: .\apps\core\views.py:230
+#: .\apps\core\views.py:75
+#, fuzzy
+#| msgid "To register a new user you need to log out first"
+msgid "To register a new user you need to log out first."
+msgstr "Para registrar un nuevo usuario debes de cerrar esta sesión primero."
+
+#: .\apps\core\views.py:239
 #, python-format
 msgid "%(stage)s: %(match)s → You need to fill scores for both teams."
 msgstr ""
 "%(stage)s: %(match)s → Necesitas llenar el marcador para ambos equipos."
 
-#: .\apps\core\views.py:240
+#: .\apps\core\views.py:249
 #, python-format
 msgid "%(stage)s: %(match)s → The score cannot be negative."
 msgstr "%(stage)s: %(match)s → El marcador no puede tener valores negativos."
 
-#: .\apps\core\views.py:246
+#: .\apps\core\views.py:255
 #, python-format
 msgid "%(stage)s: %(match)s → Only enter numeric values."
 msgstr "%(stage)s: %(match)s → Entra solo valores numéricos."
 
-#: .\apps\core\views.py:273
+#: .\apps\core\views.py:282
 #, python-format
 msgid ""
 "%(stage)s: %(match)s → When filling E.T. you must enter a score for both "
@@ -683,7 +689,7 @@ msgstr ""
 "%(stage)s: %(match)s → Debes poner un marcador para ambos equipos si es que "
 "decides llenar los espacios de T.E."
 
-#: .\apps\core\views.py:282
+#: .\apps\core\views.py:291
 #, python-format
 msgid ""
 "%(stage)s: %(match)s → If the score for the first 90 minutes ends in a draw, "
@@ -692,13 +698,13 @@ msgstr ""
 "%(stage)s: %(match)s → Si pones un marcador de empate en los 90 minutos "
 "reglamentarios, debes llenar los espacios de T.E."
 
-#: .\apps\core\views.py:292
+#: .\apps\core\views.py:301
 #, python-format
 msgid "%(stage)s: %(match)s → The E.T. score cannot be negative."
 msgstr ""
 "%(stage)s: %(match)s → El marcador de T.E. no puede tener valores negativos."
 
-#: .\apps\core\views.py:299
+#: .\apps\core\views.py:308
 #, python-format
 msgid ""
 "%(stage)s: %(match)s → The E.T. score must either be the same as the 90 "
@@ -707,12 +713,12 @@ msgstr ""
 "%(stage)s: %(match)s → El marcador de T.E. debe o ser igual que el de los 90 "
 "minutos reglamentarios o mayor."
 
-#: .\apps\core\views.py:307
+#: .\apps\core\views.py:316
 #, python-format
 msgid "%(stage)s: %(match)s → Only enter numeric values for E.T."
 msgstr "%(stage)s: %(match)s → Entra solo valores numéricos para el T.E."
 
-#: .\apps\core\views.py:314
+#: .\apps\core\views.py:323
 #, python-format
 msgid ""
 "%(stage)s: %(match)s → To enter a score for E.T., the score for the first 90 "
@@ -721,7 +727,7 @@ msgstr ""
 "%(stage)s: %(match)s → Para poder poner un macador en el T.E., el  marcador "
 "de los 90 minutos reglamentarios debe de ser de empate."
 
-#: .\apps\core\views.py:324
+#: .\apps\core\views.py:333
 #, python-format
 msgid ""
 "%(stage)s: %(match)s → When filling P.K. you must enter a score for both "
@@ -730,7 +736,7 @@ msgstr ""
 "%(stage)s: %(match)s → Debes poner un marcador para ambos equipos si es que "
 "decides llenar los espacios de los penales."
 
-#: .\apps\core\views.py:333
+#: .\apps\core\views.py:342
 #, python-format
 msgid ""
 "%(stage)s: %(match)s → If the score for E.T. ends in a draw, you must fill "
@@ -739,26 +745,26 @@ msgstr ""
 "%(stage)s: %(match)s → Si pones como empate el marcador del T.E., debes "
 "llenar los espacios de los penales."
 
-#: .\apps\core\views.py:343
+#: .\apps\core\views.py:352
 #, python-format
 msgid "%(stage)s: %(match)s → The P.K. score cannot be negative."
 msgstr ""
 "%(stage)s: %(match)s → El marcador de los penales no puede tener valores "
 "negativos."
 
-#: .\apps\core\views.py:350
+#: .\apps\core\views.py:359
 #, python-format
 msgid "%(stage)s: %(match)s → The P.K. score cannot end in a draw."
 msgstr ""
 "%(stage)s: %(match)s → El marcador de los penales no puede terminar en "
 "empate."
 
-#: .\apps\core\views.py:358
+#: .\apps\core\views.py:367
 #, python-format
 msgid "%(stage)s: %(match)s → Only enter numeric values for P.K."
 msgstr "%(stage)s: %(match)s → Entra solo valores numéricos para los penales."
 
-#: .\apps\core\views.py:365
+#: .\apps\core\views.py:374
 #, python-format
 msgid ""
 "%(stage)s: %(match)s → To enter a score for P.K., the score for E.T. must "
@@ -774,6 +780,14 @@ msgstr "No se encontró la página"
 #: .\templates\404.html:23
 msgid "The site you are trying to access does not exist."
 msgstr "El lugar que tratas de visitar no existe."
+
+#: .\templates\base.html:45
+msgid ""
+"This is a private, invite-only prediction game among friends. No fees are "
+"charged and all contributions are redistributed to participants."
+msgstr ""
+"Este es un juego de predicciones privado, solo por invitación, entre amigos. No "
+"se cobran tarifas y todas las contribuciones son redistribuidas a los participantes."
 
 #: .\utils\common_translations.py:31
 msgid "2026 - Fantasy Tournament"

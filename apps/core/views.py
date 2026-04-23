@@ -68,6 +68,15 @@ class RegistrationView(CreateView):
     template_name = "core/register.html"
     success_url = reverse_lazy("login")
 
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            messages.warning(
+                request,
+                _("To register a new user you need to log out first.")
+            )
+            return redirect("home")  # or "account"
+        return super().dispatch(request, *args, **kwargs)
+
     def get_context_data(self, **kwargs):
         context = super(RegistrationView, self).get_context_data(**kwargs)
         context['site_title'] = TRANS_MSG.get(MsgIndicator.SITE_TITLE)

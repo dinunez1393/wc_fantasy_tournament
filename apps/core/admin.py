@@ -6,6 +6,14 @@ from .models import (User, UserScore, Nation, TournamentPhase, Match, UserPredic
 
 # Register your models here.
 
+class CustomUserAdmin(UserAdmin):
+    list_display = UserAdmin.list_display + ("phone_number",)
+
+    fieldsets = UserAdmin.fieldsets + (
+        ("Additional info", {"fields": ("phone_number",)}),
+    )
+
+
 class UserScoreAdmin(admin.ModelAdmin):
     list_display = ("user", "user_score", "last_updated")
 
@@ -38,7 +46,7 @@ class ScoringSystemAdmin(admin.ModelAdmin):
     list_display = ("score", "description", "is_bonus_points")
 
 
-admin.site.register(User, UserAdmin)
+admin.site.register(User, CustomUserAdmin)
 admin.site.register(UserScore, UserScoreAdmin)
 admin.site.register(Match, MatchAdmin)
 admin.site.register(UserPredictions, UserPredictionAdmin)

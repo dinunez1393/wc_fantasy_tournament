@@ -1,4 +1,4 @@
-{% load static %}
+{% load static i18n %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -36,8 +36,14 @@
 
     <script src="{% static 'js/detect_timezone.js' %}"></script>
 
-    {% block content %}
-    {% endblock %}
+    <main class="site-main">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        {% trans "This is a private, invite-only prediction game among friends. No fees are charged and all contributions are redistributed to participants." %}
+    </footer>
 
     {% block js_files %}
     {% endblock %}

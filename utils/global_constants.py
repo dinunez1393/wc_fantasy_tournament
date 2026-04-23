@@ -14,8 +14,6 @@ class Indicators(Enum):
     DEBUG_MODE = auto()
     SECRET_KEY_DEBUG = auto()
     SECRET_KEY_PROD = auto()
-    POSTGRES_DEFAULT = auto()
-    SQLITE_DEFAULT = auto()
     DB_NAME_POSTGRES_GCP = auto()
     USER_POSTGRES_DB_GCP = auto()
     USER_PW_POSTGRES_DB_GCP = auto()
@@ -40,10 +38,6 @@ class GlobalConstants:
             return os.getenv("SECRET_KEY_DEBUG")
         elif indicator is Indicators.SECRET_KEY_PROD:
             return os.getenv("SECRET_KEY_PROD")
-        elif indicator is Indicators.POSTGRES_DEFAULT:
-            return os.getenv("POSTGRES_DEFAULT")
-        elif indicator is Indicators.SQLITE_DEFAULT:
-            return os.getenv("SQLITE_DEFAULT")
         elif indicator is Indicators.DB_NAME_POSTGRES_GCP:
             return os.getenv("DB_NAME_POSTGRES_GCP")
         elif indicator is Indicators.USER_POSTGRES_DB_GCP:

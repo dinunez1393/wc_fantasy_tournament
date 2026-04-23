@@ -9,6 +9,12 @@ body {
     background-size: cover;
     background-repeat: repeat;
     background-position: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-main {
+    flex: 1;
 }
 
 /* NAVBAR */
@@ -53,6 +59,11 @@ body {
 
 .navbar a:active {
     background-color: #555;
+}
+
+.navbar a.active {
+    color: #D4A017; /* honey mustard */
+    background-color: rgba(212, 160, 23, 0.15);
 }
 
 /* Language dropdown */
@@ -121,6 +132,17 @@ body {
     object-fit: cover;
     cursor: pointer;
     display: block;
+}
+
+.site-footer {
+    flex-shrink: 0;
+    background-color: rgba(62, 39, 20, 0.82);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px 16px;
 }
 
 /* TABLET + LARGE PHONES */

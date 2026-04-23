@@ -9,6 +9,7 @@ from django.utils.translation import get_language
 
 class User(AbstractUser):
     email = models.EmailField(blank=True)
+    phone_number = models.CharField(max_length=20, blank=True)
     slug = models.SlugField(unique=True, default="", blank=True, db_index=True, null=False)
 
     def save(self, *args, **kwargs):
