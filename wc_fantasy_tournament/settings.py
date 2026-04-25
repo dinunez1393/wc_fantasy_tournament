@@ -42,6 +42,11 @@ ALLOWED_HOSTS = [
     "www.fx3-tournament.com",
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://fx3-tournament.com",
+    "https://www.fx3-tournament.com",
+]
+
 
 # Application definition
 

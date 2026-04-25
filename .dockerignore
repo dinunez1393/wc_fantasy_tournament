@@ -32,4 +32,5 @@ Thumbs.db
 
 # Docker
 Dockerfile
+staticfiles/
 .dockerignore

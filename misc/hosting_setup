@@ -8,6 +8,21 @@ GRANT dinunz1247 TO postgres;  // Admin grants access to user first
 ALTER DATABASE wc_fantasy_db OWNER TO dinunz1247;  // Make the user the owner of the new DB
 REVOKE dinunz1247 FROM postgres;  // Finally remove Admin access to new user
 
+3. GCP Necessary Enablements for Proxy to work
+- Make sure Cloud SQL Admin API is enabled:
+In GCP -> Console -> APIs & Services -> Enabled APIs & services -> Cloud SQL Admin API
+- In the GCP E2 VM - Make sure Cloud Platform is enabled in API and identity management
+- IAM role for cloud SQL:
+Go to IAM & Admin
+Click IAM
+Search for the E2 VM service account, which can be found on the E2 page, under: API and identity management
+Check that the service account has the role: Cloud SQL Client (you might need to press on the checkbox 'Include Google-provided role grants')
+If it isn't listed or does not have the role, then grant Cloud SQL Client role:
+  * Click Grant access
+  * In principal: put the service account (entire name - it contains '@')
+  * Role: Cloud SQL Client
+  * Save
+
 
 E2 Compute engine
 1. Security: leave it in 'Allow default access'
@@ -23,7 +38,7 @@ chmod +x cloud-sql-proxy
 2. Run the proxy:
 ./cloud-sql-proxy --port 5432 YOUR_PROJECT:REGION:INSTANCE
 
-  YOUR_PROJECT:REGION:INSTANCE -- find this in cloud SQL instance under 'Instance connection name'
+  YOUR_PROJECT:REGION:INSTANCE     -- find this in cloud SQL instance under 'Instance connection name'
 
 3. Create systemd service so db instance stays running
 sudo nano /etc/systemd/system/cloud-sql-proxy.service
@@ -35,6 +50,7 @@ After=network.target
 
 [Service]
 ExecStart=/home/ubuntu_username/cloud-sql-proxy \
+  --address 0.0.0.0 \       --- IMPORTANT NOTE: Use docker bridge IP not 0.0.0.0 IP: ip addr show docker0
   --port 5432 \
   YOUR_PROJECT:REGION:INSTANCE
 Restart=always
@@ -50,11 +66,19 @@ sudo systemctl daemon-reload
 Start it:
 sudo systemctl start cloud-sql-proxy
 
+Restart it: (if it was already started and there was an update to the file)
+sudo systemctl restart cloud-sql-proxy
+
 Enable on boot:
 sudo systemctl enable cloud-sql-proxy
 
 Check status:
 sudo systemctl status cloud-sql-proxy
+Check the proxy logs:
+sudo journalctl -u cloud-sql-proxy -n 50 --no-pager
+
+Verify it is running on docker bridge ip:
+sudo ss -ltnp | grep 5432
 
 
 Docker
@@ -99,13 +123,25 @@ server {
     ssl_certificate /home/ubuntu_username/ssl/cert.pem;
     ssl_certificate_key /home/ubuntu_username/ssl/key.pem;
 
+    location /static/ {
+        alias /home/ubuntu_username/mydir/staticfiles/;
+    }
+
+    location /media/ {
+        alias /home/ubuntu_username/mydir/media/;
+    }
+
     location / {
         proxy_pass http://127.0.0.1:8000;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
 
 7. Restart Nginx
 sudo systemctl restart nginx
+Reload nginx -t after collect static command from docker
+sudo nginx -t
+sudo systemctl reload nginx
 
 8. Cloudflare settings
 In your domain page. In the left panel go to 'SSL/TLS' -> Overview
