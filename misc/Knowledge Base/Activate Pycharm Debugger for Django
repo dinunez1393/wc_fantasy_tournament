@@ -1,0 +1,10 @@
+1. Open PyCharm’s run/debug configs with Run → Edit Configurations
+2. Select/create a Django Server configuration instead of the generic Python → manage config.
+3. Set the Django server details:
+    Host: localhost
+    Port: 8000
+4. Set the Working directory to the project root, the folder containing manage.py
+5. Add the Django settings env var while keeping PyCharm’s default one:
+    PYTHONUNBUFFERED=1;DJANGO_SETTINGS_MODULE=project_name.settings
+6. Click Apply
+7. Start the config using Debug
