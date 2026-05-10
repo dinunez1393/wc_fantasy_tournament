@@ -23,6 +23,11 @@ h2 {
     border-radius: 8px;
 }
 
+.title-overlay-stack .title-overlay {
+    display: block;
+    width: fit-content;
+}
+
 .warning {
     max-width: 500px;
     margin: 60px auto;

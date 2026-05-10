@@ -26,8 +26,10 @@
     {% if user.is_authenticated %}
         <h1 class="title-overlay">{{ welcome }} {{ user.first_name }}</h1>
     {% else %}
-        <h1 class="title-overlay">{{ welcome }}</h1>
-        <h2 class="title-overlay">{% trans "Log in to start playing" %}!</h2>
+        <div class="title-overlay-stack">
+            <h1 class="title-overlay">{{ welcome }}</h1>
+            <h2 class="title-overlay">{% trans "Log in to start playing" %}!</h2>
+        </div>
     {% endif %}
 
 {% endblock %}

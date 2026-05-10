@@ -28,6 +28,9 @@ class User(AbstractUser):
 class UserScore(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="score")
     user_score = models.IntegerField(null=False, default=0, validators=[MinValueValidator(0)])
+    num_matches_right_guessed = models.IntegerField(null=False, default=0, validators=[MinValueValidator(0)])
+    num_matches_right_score = models.IntegerField(null=False, default=0, validators=[MinValueValidator(0)])
+    total_predictions = models.IntegerField(null=False, default=0, validators=[MinValueValidator(0)])
     last_updated = models.DateTimeField(auto_now=True)  # auto_now updates everytime the record is saved
 
     def __str__(self):

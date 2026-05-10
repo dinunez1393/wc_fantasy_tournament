@@ -27,7 +27,7 @@ EXPOSE 8000
 CMD ["gunicorn", "wc_fantasy_tournament.wsgi:application", "--bind", "0.0.0.0:8000"]
 
 
-## Version: 1.1.1 -- 2026/04/24
+## Version: 1.2.0 -- 2026/05/10
 ## -- Docker tips --
 # Build:  docker build -t fx3-tournament:v1.0 .
 # Put a tag: docker tag fx3-tournament:v1.0 fx3-tournament:latest

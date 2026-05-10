@@ -43,7 +43,7 @@
                     <li>{% trans "<strong>5 points:</strong> when you predict the winner (or draw) and the match score." %}</li>
                     <li>{% trans "<strong>4 points:</strong> when you predict the winner (or draw) and the right goal difference." %}</li>
                     <li>{% trans "<strong>3 points:</strong> when you predict the winner and the score of one team." %}</li>
-                    <li>{% trans "<strong>2 points:</strong> when you predict the winner (or draw), but not the exact match score of either team." %}</li>
+                    <li>{% trans "<strong>2 points:</strong> when you predict the winner, but not the exact match score of either team." %}</li>
                     <li>{% trans "<strong>1 point:</strong> when your prediction is wrong, but you predict the score of one team." %}</li>
                     <li>{% trans "<strong>0 points:</strong> when your prediction is wrong." %}</li>
                     <li>{% trans "<strong>-1 point:</strong> when your submission is late; i.e. after a tournament phase has started; except when you earned only 1 or 0 points." %}</li>
@@ -55,11 +55,12 @@
                     <li>{% trans "<strong>5 points:</strong> when you predict the winner (or draw) and the match score in the first 90 minutes." %}</li>
                     <li>{% trans "<strong>4 points:</strong> when you predict the winner (or draw) and the right goal difference in the first 90 minutes." %}</li>
                     <li>{% trans "<strong>3 points:</strong> when you predict the winner and the score of one team in the first 90 minutes." %}</li>
-                    <li>{% trans "<strong>2 points:</strong> when you predict the winner (or draw), but not the exact match score of either team in the first 90 minutes." %}</li>
+                    <li>{% trans "<strong>2 points:</strong> when you predict the winner, but not the exact match score of either team in the first 90 minutes." %}</li>
                     <li>{% trans "<strong>1 point:</strong> when your prediction is wrong, but you predict the score of one team in the first 90 minutes." %}</li>
                     <li>{% trans "<strong>Bonus points:</strong>" %}</li>
                     <ul class="score-system-list-ul">
                         <li>{% trans "<strong>+1:</strong> if you predicted that the match extended to extra time and/or penalties." %}</li>
+                        <li>{% trans "<strong>+1:</strong> if the match extended beyond 90 minutes, and you predicted the overall match winner." %}</li>
                         <li>{% trans "<strong>+4:</strong> if you predicted the right score in extra time." %}</li>
                         <li>{% trans "<strong>+4:</strong> if you predicted the right score in the penalty shootout." %}</li>
                         <li>{% trans "<strong>+3:</strong> if you predicted the right goal difference in extra time." %}</li>
@@ -86,10 +87,12 @@
                 {% trans "for inverse goal difference." %}
             </p>
             <p class="score-note">
-                <strong class="note">{% trans "NOTE:" %}</strong>
-                {% trans "<strong><em>Normal points and Bonus points - right score and right goal difference</em></strong> " %}
-                {% trans "are <strong><em>mutually exclusive.</em></strong> Meaning, if you get points for the right score, " %}
-                {% trans "then you don't get points again for the right goal difference." %}
+                <strong class="note">{% trans "NOTE - Points Mutual Exclusion and Combinations:" %}</strong> <br>
+                {% trans "Extra time bonus points are <strong><em>mutually exclusive</em></strong>, as well as penalty shootout bonus points." %}<br>
+                {% trans "The combination of extra time bonus points and penalty shootout bonus points are <strong><em>mutually inclusive</em></strong>." %}
+                {% trans "This means that you can earn a combination of one category and one only of extra time bonus " %}
+                {% trans "points plus one category and one only of penalty shootout bonus points." %} <br>
+                {% trans "All normal points (i.e. non-bonus) for any tournament phase are <strong><em>mutually exclusive</em></strong>." %}
             </p>
         </ol>
     </section>

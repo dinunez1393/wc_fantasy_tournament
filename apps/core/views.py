@@ -15,7 +15,6 @@ from django.utils.translation import gettext as _
 from .forms import RegistrationForm, LoginForm
 from .models import User, UserPredictions, Match, CurrentTournamentPhase
 from utils.common_translations import MsgIndicator, TRANS_MSG
-from utils.global_constants import Indicators, GlobalConstants
 
 
 @method_decorator(csrf_exempt, name='dispatch')
